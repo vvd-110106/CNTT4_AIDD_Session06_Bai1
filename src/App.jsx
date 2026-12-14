@@ -10,10 +10,30 @@ const NAV_ITEMS = [
   {id: 'my-bookings', label: 'Lịch của tôi'},
 ];
 
+const VALID_TABS = new Set(NAV_ITEMS.map((item) => item.id));
+
+function readTabFromHash() {
+  const hash = window.location.hash.replace(/^#/, '');
+  return VALID_TABS.has(hash) ? hash : 'booking';
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('booking');
+  const [activeTab, setActiveTab] = useState(readTabFromHash);
   const [selectedDate, setSelectedDate] = useState('');
   const [bookingPrefill, setBookingPrefill] = useState(null);
+
+  const navigate = (tabId) => {
+    setActiveTab(tabId);
+    if (window.location.hash !== `#${tabId}`) {
+      window.history.replaceState(null, '', `#${tabId}`);
+    }
+  };
+
+  useEffect(() => {
+    const onHashChange = () => setActiveTab(readTabFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -33,7 +53,7 @@ export default function App() {
 
   const handleBookRoom = (roomId, date) => {
     setBookingPrefill({roomId: String(roomId), date, token: Date.now()});
-    setActiveTab('booking');
+    navigate('booking');
   };
 
   const handleBooked = (bookedDate) => {
@@ -52,7 +72,7 @@ export default function App() {
                 type="button"
                 className={`nav-item${activeTab === item.id ? ' active' : ''}`}
                 aria-current={activeTab === item.id ? 'page' : undefined}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => navigate(item.id)}
               >
                 {item.label}
               </button>

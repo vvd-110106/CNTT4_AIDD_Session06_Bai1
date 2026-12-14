@@ -2,7 +2,7 @@
 
 Đọc kèm hai ảnh bố cục tham khảo trong `docs/design/rooms.png` và `docs/design/my-bookings.png` trước khi dựng giao diện.
 
-## 10 quyết định bắt buộc
+## 11 quyết định bắt buộc
 
 1. **Màu chủ đạo `#b3121b`:** Tên ứng dụng (`Đặt phòng họp`), mục điều hướng đang chọn (chữ và gạch dưới), và nút hành động chính (`Đặt phòng`, `Đặt phòng này`) dùng màu đỏ `#b3121b` (chữ trắng trên nút chính). Nút `Hủy lịch` dùng nền trắng, chữ và viền `#b3121b`.
 2. **Thanh điều hướng 3 mục:** Thanh đầu trang gồm tên `Đặt phòng họp` và 3 mục: `Đặt phòng` (giữ nguyên màn đặt phòng đã có), `Phòng họp`, `Lịch của tôi`.
@@ -14,3 +14,4 @@
 8. **Thông báo và giao diện tiếng Việt:** Toàn bộ nhãn, nút, trạng thái (`Đã đặt`, `Đã hủy`), câu hỏi xác nhận và thông báo thành công/lỗi hiển thị cho người dùng phải bằng tiếng Việt.
 9. **Không thêm, sửa, xóa phòng họp:** Danh sách phòng do hành chính quản lý; ứng dụng không có nút, biểu mẫu hay API để thêm, sửa hoặc xóa phòng.
 10. **Một người dùng `Nam`, không đăng nhập, không chép dữ liệu mockup:** Không tạo màn hình đăng nhập hay chọn tài khoản; mặc định người dùng hiện tại là `Nam` và màn `Lịch của tôi` chỉ hiển thị lịch của `Nam` từ CSDL. Không chép dữ liệu minh họa trong ảnh thiết kế (như lịch `Ôn tập sprint`) vào mã nguồn hay dữ liệu khởi tạo.
+11. **Giữ nguyên màn hiện tại khi tải lại trang:** Đồng bộ mục điều hướng đang chọn với URL hash (`#booking`, `#rooms`, `#my-bookings`) để khi tải lại trang (F5) không bị nhảy về màn mặc định.
